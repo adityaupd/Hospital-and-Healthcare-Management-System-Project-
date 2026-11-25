@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Visit &amp; Assign Doctor - Swarg Hospital</title>
+    <link rel="stylesheet" href="css/staff.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Swarg Hospital</div>
+            <ul class="nav-links">
+                <li><a href="../home/index.html">Home</a></li>
+                <li><a href="staff-dashboard.html">Dashboard</a></li>
+                <li><a href="staff-dashboard.html#queue-section" class="active">Patient Queue</a></li>
+                <li><a href="staff-dashboard.html#assignment-history-section">Assignment History</a></li>
+                <li><a href="staff-dashboard.html#duties-section">My Duties</a></li>
+                <li><a href="/api/staff/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-container">
+        <h2 class="page-title">Patient Visit Processing &amp; Doctor Assignment</h2>
+        <p class="form-message" role="status">{{message}}</p>
+
+        <!-- PATIENT & VISIT DETAILS -->
+        <div class="patient-info-card">
+            <h3>Patient &amp; Visit Information</h3>
+            <div class="info-row"><span class="info-label">Visit ID:</span><span class="info-value">{{visitId}}</span></div>
+            <div class="info-row"><span class="info-label">Appointment ID:</span><span class="info-value">{{appointmentId}}</span></div>
+            <div class="info-row"><span class="info-label">Visit Type:</span><span class="info-value">{{visitType}}</span></div>
+            <div class="info-row"><span class="info-label">Patient Name:</span><span class="info-value">{{patientName}}</span></div>
+            <div class="info-row"><span class="info-label">Permanent Patient ID:</span><span class="info-value">{{patientId}}</span></div>
+            <div class="info-row"><span class="info-label">Mobile Number:</span><span class="info-value">{{patientPhone}}</span></div>
+            <div class="info-row"><span class="info-label">Gender / DOB / Age:</span><span class="info-value">{{patientBio}}</span></div>
+            <div class="info-row"><span class="info-label">Department Required:</span><span class="info-value">{{department}}</span></div>
+            <div class="info-row"><span class="info-label">Visit Date &amp; Time:</span><span class="info-value">{{date}}, {{time}}</span></div>
+            <div class="info-row"><span class="info-label">Reason for Visit:</span><span class="info-value">{{reason}}</span></div>
+            <div class="info-row"><span class="info-label">Forwarded By Receptionist:</span><span class="info-value">{{forwardedBy}}</span></div>
+            <div class="info-row"><span class="info-label">Current Status:</span><span class="info-value">{{status}}</span></div>
+        </div>
+
+        <!-- PROCESSING & DOCTOR ASSIGNMENT WORKFLOW -->
+        <div class="table-card">
+            <h3>{{actionHeading}}</h3>
+            {{actionContent}}
+        </div>
+
+        <!-- STATUS AUDIT TRAIL -->
+        <div class="table-card">
+            <h3>Visit Status History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Previous Status</th>
+                        <th>New Status</th>
+                        <th>Updated By Role</th>
+                        <th>Account ID</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>{{statusHistoryRows}}</tbody>
+            </table>
+        </div>
+
+        <div style="text-align:center;margin-top:15px;">
+            <a href="staff-dashboard.html#queue-section" style="color:#d87093;font-weight:bold;">&larr; Back to Staff Dashboard</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Swarg Hospital</h3>
+                <p>Quality healthcare with care and compassion.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../home/index.html">Home</a></li>
+                    <li><a href="staff-dashboard.html">Staff Dashboard</a></li>
+                    <li><a href="../home/index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Phone: +91 XXXXX XXXXX</p>
+                <p>Email: swarg@example.com</p>
+                <p>Address: Mathura, Uttar Pradesh</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Swarg Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../shared/js/basic.js"></script>
+</body>
+</html>

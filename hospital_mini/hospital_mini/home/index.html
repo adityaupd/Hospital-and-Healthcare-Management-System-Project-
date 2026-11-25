@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swarg Hospital - Quality Healthcare, Closer to You</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- TOP UTILITY NAVIGATION -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-bar-info">
+                <span>Mathura, Uttar Pradesh</span>
+                <span class="top-divider">|</span>
+                <span>Email: swarg@example.com</span>
+            </div>
+            <ul class="top-bar-links">
+                <li><a href="#doctors">Find a Doctor</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main Navigation">
+            <a href="index.html" class="logo">Swarg Hospital</a>
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
+            <ul class="nav-links" id="main-nav-links">
+                <li><a href="#facilities">Hospitals &amp; Facilities</a></li>
+                <li class="nav-dropdown">
+                    <a href="#departments">Departments</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#departments">Cardiology</a></li>
+                        <li><a href="#departments">Neurology</a></li>
+                        <li><a href="#departments">Gynecology</a></li>
+                        <li><a href="#departments">Orthopedics</a></li>
+                        <li><a href="#departments">Pediatrics</a></li>
+                        <li><a href="#departments">General Medicine</a></li>
+                    </ul>
+                </li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#services">Medical Services</a></li>
+                <li class="nav-dropdown">
+                    <a href="#patient-corner">Patient Corner</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="../patient/patient-login.html">Patient Login</a></li>
+                        <li><a href="../patient/appointment.html">Book Appointment</a></li>
+                        <li><a href="../patient/patient-appointments.html">Appointment History</a></li>
+                        <li><a href="../patient/patient-prescriptions.html">Prescriptions</a></li>
+                        <li><a href="../patient/patient-details.html">Patient Information</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- QUICK ACTION BAR -->
+        <div class="quick-action-bar">
+            <div class="quick-action-inner">
+                <a href="#contact" class="quick-action-link">Request a Callback</a>
+                <a href="../patient/appointment.html" class="quick-action-link quick-action-primary">Book Appointment</a>
+                <a href="#health-checkups" class="quick-action-link">Health Checkups</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="subheading">Trusted Healthcare for You and Your Family</div>
+            <h1>Compassionate Care,<br>Trusted Medical Expertise</h1>
+            <p>Swarg Hospital delivers patient-focused outpatient consultations, specialist department care, emergency support, diagnostics, and pharmacy services in Mathura.</p>
+
+            <form class="hero-search" id="hospital-search-form" role="search">
+                <label for="hospital-search-input" class="sr-only">Search doctors, departments, and services</label>
+                <input type="text" id="hospital-search-input" placeholder="Search doctors, departments, or services (e.g. Cardiology, OPD, Lab)" autocomplete="off">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+            <div class="search-results" id="search-results" aria-live="polite" hidden></div>
+
+            <div class="hero-buttons">
+                <a href="../patient/appointment.html" class="btn btn-primary">Book Appointment</a>
+                <a href="#departments" class="btn btn-secondary">Explore Departments</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="doctor-card">
+                <img src="images/doctor.jpg" alt="Swarg Hospital Senior Doctor" class="hero-img">
+                <div class="doctor-quote">
+                    "Wherever the art of Medicine is loved, there is also a love of Humanity."
+                    <span>- Medical Excellence &amp; Care</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK ACCESS CARDS -->
+    <section class="section" id="quick-access">
+        <h2 class="section-title">Quick Access to Care</h2>
+        <p class="section-subtitle">Navigate directly to appointment requests, departments, hospital facilities, and patient services.</p>
+        <div class="quick-access-grid">
+            <div class="access-card" data-search="appointment booking consultation opd">
+                <div>
+                    <h3>Book an Appointment</h3>
+                    <p>Select your medical department, preferred date and time, and submit an appointment request online.</p>
+                </div>
+                <a href="../patient/appointment.html" class="link-btn">Book Appointment &rarr;</a>
+            </div>
+            <div class="access-card" data-search="hospitals facilities infrastructure emergency care pharmacy">
+                <div>
+                    <h3>Hospitals &amp; Facilities</h3>
+                    <p>Explore Swarg Hospital facilities including 24/7 emergency response, OPD clinics, laboratory, and pharmacy.</p>
+                </div>
+                <a href="#facilities" class="link-btn">View Facilities &rarr;</a>
+            </div>
+            <div class="access-card" data-search="departments specialties cardiology neurology gynecology orthopedics pediatrics general medicine">
+                <div>
+                    <h3>Departments</h3>
+                    <p>Browse our six core clinical departments offering specialized consultation and ongoing patient care.</p>
+                </div>
+                <a href="#departments" class="link-btn">Browse Departments &rarr;</a>
+            </div>
+            <div class="access-card" data-search="doctors specialists physician consultation">
+                <div>
+                    <h3>Doctors</h3>
+                    <p>Learn how our department-based doctor assignment works and request a consultation with our medical team.</p>
+                </div>
+                <a href="#doctors" class="link-btn">Doctor Information &rarr;</a>
+            </div>
+            <div class="access-card" data-search="health checkups preventive screening consultation">
+                <div>
+                    <h3>Health Checkups</h3>
+                    <p>Learn about routine outpatient evaluations and preventive consultation options available at the hospital.</p>
+                </div>
+                <a href="#health-checkups" class="link-btn">Checkup Info &rarr;</a>
+            </div>
+            <div class="access-card" data-search="tests services laboratory diagnostics pathology pharmacy">
+                <div>
+                    <h3>Tests &amp; Services</h3>
+                    <p>Review available diagnostic laboratory services, emergency medical support, and 24/7 pharmacy access.</p>
+                </div>
+                <a href="#services" class="link-btn">Explore Services &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & FACILITIES SECTION -->
+    <section class="why-section" id="about">
+        <div id="facilities">
+            <h2 class="section-title">About Swarg Hospital &amp; Facilities</h2>
+            <p class="section-subtitle">Committed to accessible, patient-centered medical care with structured outpatient workflows and modern clinical support.</p>
+            <div class="why-grid">
+                <div class="why-card">
+                    <h3>Experienced Doctors</h3>
+                    <p>Qualified medical specialists across six clinical departments dedicated to thorough diagnosis and treatment.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Modern Facilities</h3>
+                    <p>Clean, hygienic outpatient consultation rooms, diagnostic laboratory, and well-equipped hospital infrastructure.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Patient-Centered Care</h3>
+                    <p>Structured appointment scheduling, clear billing records, and attentive follow-up for every patient.</p>
+                </div>
+                <div class="why-card">
+                    <h3>24/7 Emergency Support</h3>
+                    <p>Round-the-clock emergency assistance, trauma care readiness, and an in-house 24/7 hospital pharmacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDICAL SERVICES & DIAGNOSTICS SECTION -->
+    <section class="section" id="services">
+        <h2 class="section-title">Medical Services &amp; Diagnostics</h2>
+        <p class="section-subtitle">Essential clinical, diagnostic, and support services available at Swarg Hospital.</p>
+        <div class="services-grid">
+            <div class="card" data-search="emergency care trauma 24/7">
+                <h3>Emergency Care</h3>
+                <p>24/7 emergency medical services with immediate clinical attention and dedicated trauma support.</p>
+            </div>
+            <div class="card" data-search="opd outpatient consultation doctor visit">
+                <h3>OPD Services</h3>
+                <p>Comprehensive outpatient consultations for routine check-ups, follow-ups, and specialist medical advice.</p>
+            </div>
+            <div class="card" data-search="laboratory diagnostics pathology tests">
+                <h3>Laboratory</h3>
+                <p>Diagnostic testing and pathology services supporting accurate clinical evaluation and timely reporting.</p>
+            </div>
+            <div class="card" data-search="pharmacy medicines 24/7 prescriptions">
+                <h3>Pharmacy</h3>
+                <p>In-house hospital pharmacy providing genuine prescribed medicines and healthcare supplies 24/7.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPARTMENTS SECTION -->
+    <section class="section section-tinted" id="departments">
+        <h2 class="section-title">Our Clinical Departments</h2>
+        <p class="section-subtitle">Choose a department when requesting an appointment; our reception desk assigns an available specialist.</p>
+        <div class="departments-grid">
+            <div class="dept-card" data-search="cardiology heart chest ecg">
+                <div>
+                    <h3>Cardiology</h3>
+                    <p>Specialized heart care, cardiac evaluations, and treatment for cardiovascular health.</p>
+                </div>
+                <a href="../patient/appointment.html" class="link-btn">Request Appointment &rarr;</a>
+            </div>
+            <div class="dept-card" data-search="neurology brain nerve migraine spine">
+                <div>
+                    <h3>Neurology</h3>
+                    <p>Expert care for brain, spine, headache, and nerve disorders with modern clinical evaluation.</p>
+                </div>
+                <a href="../patient/appointment.html" class="link-btn">Request Appointment &rarr;</a>
+            </div>
+            <div class="dept-card" data-search="gynecology women maternity">
+                <div>
+                    <h3>Gynecology</h3>
+                    <p>Comprehensive women's health, maternity care, and gynecological consultations.</p>
+                </div>
+                <a href="../patient/appointment.html" class="link-btn">Request Appointment &rarr;</a>
+            </div>
+            <div class="dept-card" data-search="orthopedics bone joint fracture">
+                <div>
+                    <h3>Orthopedics</h3>
+                    <p>Treatment for bones, joints, fractures, and musculoskeletal conditions.</p>
+                </div>
+                <a href="../patient/appointment.html" class="link-btn">Request Appointment &rarr;</a>
+            </div>
+            <div class="dept-card" data-search="pediatrics child children infant">
+                <div>
+                    <h3>Pediatrics</h3>
+                    <p>Dedicated pediatric care and medical consultations for infants and children.</p>
+                </div>
+                <a href="../patient/appointment.html" class="link-btn">Request Appointment &rarr;</a>
+            </div>
+            <div class="dept-card" data-search="general medicine fever checkup physician">
+                <div>
+                    <h3>General Medicine</h3>
+                    <p>Diagnosis and treatment for general health conditions, fevers, and routine checkups.</p>
+                </div>
+                <a href="../patient/appointment.html" class="link-btn">Request Appointment &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCTORS & HEALTH CHECKUPS SECTION -->
+    <section class="section" id="doctors">
+        <h2 class="section-title">Doctors &amp; Preventive Health Checkups</h2>
+        <div class="split-grid">
+            <div class="info-panel" data-search="doctors specialists directory assignment">
+                <h3>Our Medical Specialists</h3>
+                <p>Swarg Hospital brings together qualified doctors across Cardiology, Neurology, Gynecology, Orthopedics, Pediatrics, and General Medicine.</p>
+                <p>When you submit an appointment request, our reception team assigns an available specialist from your requested department for your preferred date and time.</p>
+                <div class="panel-actions">
+                    <a href="../patient/appointment.html" class="btn btn-primary">Request Doctor Consultation</a>
+                </div>
+            </div>
+            <div class="info-panel" id="health-checkups" data-search="health checkups preventive evaluation opd">
+                <h3>Health Checkups</h3>
+                <p>Patients seeking routine health evaluations or preventive checkups can book an outpatient consultation under <strong>General Medicine</strong> or the relevant specialty department.</p>
+                <p>Dedicated online health checkup package booking is not yet available; please schedule an OPD visit or contact reception for guidance.</p>
+                <div class="panel-actions">
+                    <a href="../patient/appointment.html" class="btn btn-secondary">Schedule OPD Checkup</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATIENT CORNER SECTION -->
+    <section class="section section-tinted" id="patient-corner">
+        <h2 class="section-title">Patient Corner</h2>
+        <p class="section-subtitle">Secure access to your Swarg Hospital account. Sign in is required before viewing personal records.</p>
+        <div class="patient-corner-grid">
+            <div class="corner-card">
+                <h3>Patient Login &amp; Registration</h3>
+                <p>Sign in with your Patient ID or register as a new patient to manage your care online.</p>
+                <div class="corner-links">
+                    <a href="../patient/patient-login.html" class="link-btn">Patient Login &rarr;</a>
+                    <a href="../patient/patient-register.html" class="link-btn">New Registration &rarr;</a>
+                </div>
+            </div>
+            <div class="corner-card">
+                <h3>Patient Information</h3>
+                <p>View your registered personal profile, permanent Patient ID, and contact details (login required).</p>
+                <a href="../patient/patient-details.html" class="link-btn">View Profile &rarr;</a>
+            </div>
+            <div class="corner-card">
+                <h3>Appointment History</h3>
+                <p>Check pending requests, assigned doctors, confirmed slots, completed visits, and billing status.</p>
+                <a href="../patient/patient-appointments.html" class="link-btn">View Appointments &rarr;</a>
+            </div>
+            <div class="corner-card">
+                <h3>Prescriptions</h3>
+                <p>Access clinical diagnosis notes and prescribed medicines recorded by your consulting doctor.</p>
+                <a href="../patient/patient-prescriptions.html" class="link-btn">View Prescriptions &rarr;</a>
+            </div>
+            <div class="corner-card">
+                <h3>Bills &amp; Payment History</h3>
+                <p>Review consultation bills, payment statuses, and official hospital payment receipts.</p>
+                <a href="../patient/patient-payments-history.html" class="link-btn">View Payment History &rarr;</a>
+            </div>
+            <div class="corner-card">
+                <h3>Medical Reports</h3>
+                <p>Dedicated online laboratory report downloads are not yet available. Please collect diagnostic reports at the hospital lab or review clinical notes in Prescriptions.</p>
+                <a href="../patient/patient-prescriptions.html" class="link-btn">Go to Prescriptions &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT CTA SECTION -->
+    <section class="cta-section">
+        <h2>Need Medical Assistance or a Callback?</h2>
+        <p>Submit an appointment request online or contact our hospital desk directly for inquiries and callback assistance.</p>
+        <div class="cta-actions">
+            <a href="../patient/appointment.html" class="btn btn-primary">Book Appointment</a>
+            <a href="#contact" class="btn btn-secondary">Contact Hospital Desk</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Swarg Hospital</h3>
+                <p>Quality healthcare with care and compassion, serving patients with structured outpatient care, diagnostics, and 24/7 emergency support.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Departments</h3>
+                <ul class="footer-links">
+                    <li><a href="#departments">Cardiology</a></li>
+                    <li><a href="#departments">Neurology</a></li>
+                    <li><a href="#departments">Gynecology</a></li>
+                    <li><a href="#departments">Orthopedics</a></li>
+                    <li><a href="#departments">Pediatrics</a></li>
+                    <li><a href="#departments">General Medicine</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Patient Services</h3>
+                <ul class="footer-links">
+                    <li><a href="../patient/patient-login.html">Patient Login</a></li>
+                    <li><a href="../patient/patient-register.html">Patient Registration</a></li>
+                    <li><a href="../patient/appointment.html">Book Appointment</a></li>
+                    <li><a href="../patient/patient-appointments.html">Appointment History</a></li>
+                    <li><a href="../patient/patient-prescriptions.html">Prescriptions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Information</h3>
+                <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
+                <p><strong>Email:</strong> swarg@example.com</p>
+                <p><strong>Address:</strong> Mathura, Uttar Pradesh</p>
+                <p class="contact-note">Online callback form is not yet active; please call or email our reception desk for callback requests.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Hospital Staff Access</h3>
+                <ul class="footer-links">
+                    <li><a href="../doctor/doctor-login.html">Doctor Login</a></li>
+                    <li><a href="../receptionist/receptionist-login.html">Receptionist Login</a></li>
+                    <li><a href="../receptionist/receptionist-register.html">Receptionist Registration</a></li>
+                    <li><a href="../staff/staff-login.html">Hospital Staff Login</a></li>
+                    <li><a href="../staff/staff-register.html">Staff Registration</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Swarg Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var toggle = document.querySelector(".nav-toggle");
+            var navLinks = document.getElementById("main-nav-links");
+            if (toggle && navLinks) {
+                toggle.addEventListener("click", function () {
+                    var isOpen = navLinks.classList.toggle("open");
+                    toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                });
+            }
+
+            var searchForm = document.getElementById("hospital-search-form");
+            var searchInput = document.getElementById("hospital-search-input");
+            var resultsBox = document.getElementById("search-results");
+
+            var catalog = [
+                { title: "Cardiology", type: "Department", keywords: "cardiology heart chest ecg doctor", href: "#departments" },
+                { title: "Neurology", type: "Department", keywords: "neurology brain nerve migraine spine doctor", href: "#departments" },
+                { title: "Gynecology", type: "Department", keywords: "gynecology women maternity doctor", href: "#departments" },
+                { title: "Orthopedics", type: "Department", keywords: "orthopedics bone joint fracture doctor", href: "#departments" },
+                { title: "Pediatrics", type: "Department", keywords: "pediatrics child children infant doctor", href: "#departments" },
+                { title: "General Medicine", type: "Department", keywords: "general medicine fever physician checkup doctor", href: "#departments" },
+                { title: "Emergency Care", type: "Service", keywords: "emergency trauma 24/7 urgent", href: "#services" },
+                { title: "OPD Services", type: "Service", keywords: "opd outpatient consultation visit", href: "#services" },
+                { title: "Laboratory & Diagnostics", type: "Service", keywords: "laboratory diagnostics pathology tests blood", href: "#services" },
+                { title: "24/7 Pharmacy", type: "Service", keywords: "pharmacy medicines prescriptions", href: "#services" },
+                { title: "Medical Specialists & Doctors", type: "Doctors", keywords: "doctor doctors specialist find a doctor physician", href: "#doctors" },
+                { title: "Health Checkups", type: "Service", keywords: "health checkup preventive screening", href: "#health-checkups" },
+                { title: "Book an Appointment", type: "Action", keywords: "book appointment schedule request", href: "../patient/appointment.html" }
+            ];
+
+            if (searchForm && searchInput && resultsBox) {
+                searchForm.addEventListener("submit", function (event) {
+                    event.preventDefault();
+                    var query = searchInput.value.trim().toLowerCase();
+                    if (!query) {
+                        resultsBox.hidden = false;
+                        resultsBox.innerHTML = '<p class="search-empty">Please enter a department, doctor specialty, or service keyword to search.</p>';
+                        return;
+                    }
+                    var matches = catalog.filter(function (item) {
+                        return item.title.toLowerCase().indexOf(query) >= 0 || item.keywords.indexOf(query) >= 0;
+                    });
+                    resultsBox.hidden = false;
+                    if (!matches.length) {
+                        resultsBox.innerHTML = '<p class="search-empty">No matching department or service found for "' +
+                            query.replace(/[<>&"']/g, "") + '". <a href="../patient/appointment.html">Request an appointment</a> or <a href="#departments">view all departments</a>.</p>';
+                        return;
+                    }
+                    resultsBox.innerHTML = '<ul class="search-result-list">' + matches.slice(0, 6).map(function (item) {
+                        return '<li><a href="' + item.href + '"><strong>' + item.title + '</strong> <span>(' + item.type + ')</span></a></li>';
+                    }).join("") + '</ul>';
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

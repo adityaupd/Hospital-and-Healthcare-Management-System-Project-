@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation - Swarg Hospital</title>
+    <link rel="stylesheet" href="css/patient.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Swarg Hospital</div>
+            <ul class="nav-links">
+                <li><a href="../home/index.html">Home</a></li>
+                <li><a href="patient-details.html">Patient Details</a></li>
+                <li><a href="patient-appointments.html">Appointments</a></li>
+                <li><a href="patient-prescriptions.html">Prescriptions</a></li>
+                <li><a href="patient-payments-history.html" class="active">Payment History</a></li>
+                <li><a href="/api/patients/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-container">
+        <div class="details-card" style="max-width:600px;margin:0 auto;text-align:center;">
+            <h2 style="color:#d87093;margin-bottom:15px;">Payment Receipt</h2><p style="font-size:15px;color:#555;margin-bottom:25px;">Official consultation payment receipt.</p>
+            <div class="patient-info-card" style="text-align:left;">
+                <div class="info-row"><span class="info-label">Payment ID:</span><span class="info-value">{{paymentId}}</span></div>
+                <div class="info-row"><span class="info-label">Bill ID:</span><span class="info-value">{{billId}}</span></div>
+                <div class="info-row"><span class="info-label">Patient ID:</span><span class="info-value">{{patientId}}</span></div>
+                <div class="info-row"><span class="info-label">Patient Name:</span><span class="info-value">{{patientName}}</span></div>
+                <div class="info-row"><span class="info-label">Appointment ID:</span><span class="info-value">{{appointmentId}}</span></div>
+                <div class="info-row"><span class="info-label">Description:</span><span class="info-value">{{description}}</span></div>
+                <div class="info-row"><span class="info-label">Amount:</span><span class="info-value">₹{{amount}}</span></div>
+                <div class="info-row"><span class="info-label">Method:</span><span class="info-value">{{paymentMethod}}</span></div>
+                <div class="info-row"><span class="info-label">Date:</span><span class="info-value">{{paymentDate}}</span></div>
+                <div class="info-row"><span class="info-label">Status:</span><span class="info-value">{{status}}</span></div>
+            </div>
+            <div style="display:flex;gap:15px;justify-content:center;"><a href="patient-payments-history.html" class="btn btn-primary" style="width:auto;">Payment History</a><a href="patient-details.html" class="btn btn-secondary" style="width:auto;">Dashboard</a></div>
+        </div>
+    </div>
+<!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Swarg Hospital</h3>
+                <p>Quality healthcare with care and compassion.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../home/index.html">Home</a></li>
+                    <li><a href="patient-details.html">Patient Details</a></li>
+                    <li><a href="patient-appointments.html">My Appointments</a></li>
+                    <li><a href="patient-prescriptions.html">My Prescriptions</a></li>
+                    <li><a href="patient-payments-history.html">Payment History</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Phone: +91 XXXXX XXXXX</p>
+                <p>Email: swarg@example.com</p>
+                <p>Address: Mathura, Uttar Pradesh</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Swarg Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

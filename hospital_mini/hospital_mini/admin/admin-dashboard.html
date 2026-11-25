@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard - Swarg Hospital</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Swarg Hospital</div>
+            <ul class="nav-links">
+                <li><a href="../home/index.html">Home</a></li>
+                <li><a href="admin-dashboard.html" class="active">Overview</a></li>
+                <li><a href="admin-patients.html">Patients</a></li>
+                <li><a href="#doctors-section">Doctors</a></li>
+                <li><a href="#receptionists-section">Receptionists</a></li>
+                <li><a href="#staff-section">Staff &amp; Duties</a></li>
+                <li><a href="#departments-section">Departments</a></li>
+                <li><a href="#appointments-section">Appointments</a></li>
+                <li><a href="/api/admin/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-container">
+        <h2 class="page-title">Hospital Administration Dashboard</h2>
+        <p class="form-message" role="status">{{message}}</p>
+
+        <div class="doctor-profile-card">
+            <h3>Welcome, {{adminName}}</h3>
+            <p><strong>Administrator ID:</strong> {{adminId}}</p>
+        </div>
+
+        <!-- HOSPITAL-WIDE OVERVIEW -->
+        <div class="metrics-grid">
+            <div class="metric-box">
+                <div class="metric-number">{{totalPatients}}</div>
+                <div class="metric-label">Registered Patients</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{totalActiveDoctors}}</div>
+                <div class="metric-label">Active Doctors</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{totalReceptionists}}</div>
+                <div class="metric-label">Receptionists</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{totalStaff}}</div>
+                <div class="metric-label">Staff Members</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{totalAppointments}}</div>
+                <div class="metric-label">Total Appointments</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{pendingAppointments}}</div>
+                <div class="metric-label">Pending Appointments</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{confirmedAppointments}}</div>
+                <div class="metric-label">Confirmed Appointments</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{completedAppointments}}</div>
+                <div class="metric-label">Completed Appointments</div>
+            </div>
+        </div>
+
+        <!-- DOCTOR MANAGEMENT -->
+        <div class="table-card" id="doctors-section">
+            <h3>Doctor Management</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doctor ID / App ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Qualification</th>
+                        <th>Mobile</th>
+                        <th>Email</th>
+                        <th>Verification</th>
+                        <th>Account Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>{{doctorRows}}</tbody>
+            </table>
+        </div>
+
+        <!-- RECEPTIONIST MANAGEMENT -->
+        <div class="table-card" id="receptionists-section">
+            <h3>Receptionist Management</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Receptionist ID / App ID</th>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Email</th>
+                        <th>Verification / Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>{{receptionistRows}}</tbody>
+            </table>
+            <h4 style="margin-top: 22px; margin-bottom: 12px; color: #d87093;">Create Receptionist Account</h4>
+            <form action="/api/admin/receptionists/create" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rec-fullname">Full Name</label>
+                        <input type="text" id="rec-fullname" name="fullname" placeholder="Enter Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rec-phone">Indian Mobile Number</label>
+                        <div class="phone-input-group">
+                            <span class="phone-prefix">+91</span>
+                            <input type="tel" id="rec-phone" name="phone" placeholder="10-digit mobile number" pattern="(?:\+91)?[0-9]{10}" maxlength="13" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="rec-password">Password</label>
+                        <input type="password" id="rec-password" name="password" placeholder="Min 8 characters" minlength="8" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto;">Create Receptionist</button>
+            </form>
+        </div>
+
+        <!-- STAFF & DUTY MANAGEMENT -->
+        <div class="table-card" id="staff-section">
+            <h3>Staff Management</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Staff ID / App ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Mobile</th>
+                        <th>Verification / Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>{{staffRows}}</tbody>
+            </table>
+            <h4 style="margin-top: 22px; margin-bottom: 12px; color: #d87093;">Create Staff Account</h4>
+            <form action="/api/admin/staff/create" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="staff-fullname">Full Name</label>
+                        <input type="text" id="staff-fullname" name="fullname" placeholder="Enter Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-department">Department</label>
+                        <select id="staff-department" name="department" required>{{activeDepartmentOptions}}</select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="staff-phone">Indian Mobile Number</label>
+                        <div class="phone-input-group">
+                            <span class="phone-prefix">+91</span>
+                            <input type="tel" id="staff-phone" name="phone" placeholder="10-digit mobile number" pattern="(?:\+91)?[0-9]{10}" maxlength="13" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-password">Password</label>
+                        <input type="password" id="staff-password" name="password" placeholder="Min 8 characters" minlength="8" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto;">Create Staff Member</button>
+            </form>
+
+            <h3 style="margin-top: 30px;">Staff Duty Assignments</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Duty ID</th>
+                        <th>Staff</th>
+                        <th>Department</th>
+                        <th>Duty Date</th>
+                        <th>Shift</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>{{dutyRows}}</tbody>
+            </table>
+            <h4 style="margin-top: 22px; margin-bottom: 12px; color: #d87093;">Assign Staff Duty</h4>
+            <form action="/api/admin/duties/create" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duty-staff-id">Staff Member</label>
+                        <select id="duty-staff-id" name="staff-id" required>{{activeStaffOptions}}</select>
+                    </div>
+                    <div class="form-group">
+                        <label for="duty-department">Department</label>
+                        <select id="duty-department" name="department" required>{{activeDepartmentOptions}}</select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duty-date">Duty Date</label>
+                        <input type="date" id="duty-date" name="duty-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="duty-shift">Shift</label>
+                        <select id="duty-shift" name="shift" required>
+                            <option value="">Select Shift</option>
+                            <option value="Morning (08:00 AM - 02:00 PM)">Morning (08:00 AM - 02:00 PM)</option>
+                            <option value="Evening (02:00 PM - 08:00 PM)">Evening (02:00 PM - 08:00 PM)</option>
+                            <option value="Night (08:00 PM - 08:00 AM)">Night (08:00 PM - 08:00 AM)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto;">Assign Duty</button>
+            </form>
+        </div>
+
+        <!-- DEPARTMENT MANAGEMENT -->
+        <div class="table-card" id="departments-section">
+            <h3>Department Management</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department ID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Linked Doctors</th>
+                        <th>Linked Appointments</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>{{departmentRows}}</tbody>
+            </table>
+            <h4 style="margin-top: 22px; margin-bottom: 12px; color: #d87093;">Add New Department</h4>
+            <form action="/api/admin/departments/create" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dept-name">Department Name</label>
+                        <input type="text" id="dept-name" name="name" placeholder="e.g. Dermatology" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dept-description">Description</label>
+                        <input type="text" id="dept-description" name="description" placeholder="Brief department description" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto;">Add Department</button>
+            </form>
+        </div>
+
+        <!-- APPOINTMENT OVERVIEW -->
+        <div class="table-card" id="appointments-section">
+            <h3>Hospital-Wide Appointment Overview</h3>
+            <div class="filter-bar">
+                {{appointmentFilterLinks}}
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient Name (ID)</th>
+                        <th>Assigned Doctor (ID)</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>{{appointmentRows}}</tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Swarg Hospital</h3>
+                <p>Quality healthcare with care and compassion.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../home/index.html">Home</a></li>
+                    <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                    <li><a href="/api/admin/logout">Logout</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Phone: +91 XXXXX XXXXX</p>
+                <p>Email: swarg@example.com</p>
+                <p>Address: Mathura, Uttar Pradesh</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Swarg Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

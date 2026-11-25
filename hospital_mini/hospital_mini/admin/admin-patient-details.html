@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Profile &amp; History - Swarg Hospital</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Swarg Hospital</div>
+            <ul class="nav-links">
+                <li><a href="../home/index.html">Home</a></li>
+                <li><a href="admin-dashboard.html">Overview</a></li>
+                <li><a href="admin-patients.html" class="active">Patients</a></li>
+                <li><a href="admin-dashboard.html#doctors-section">Doctors</a></li>
+                <li><a href="admin-dashboard.html#appointments-section">Appointments</a></li>
+                <li><a href="/api/admin/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-container">
+        <h2 class="page-title">Patient Profile &amp; Medical Activity</h2>
+        <div id="profile-feedback" class="feedback-banner" role="status"></div>
+
+        <!-- PERSONAL INFORMATION -->
+        <div class="patient-info-card">
+            <h3>Personal Information</h3>
+            <div id="personal-info-body">
+                <p>Loading patient profile...</p>
+            </div>
+            <div id="account-status-actions" style="margin-top: 16px;"></div>
+        </div>
+
+        <!-- EDIT PATIENT INFORMATION -->
+        <div class="table-card" id="edit-patient-card">
+            <h3>Edit Patient Information</h3>
+            <form id="edit-patient-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-patient-id">Patient ID (Permanent)</label>
+                        <input type="text" id="edit-patient-id" readonly disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-fullname">Full Name</label>
+                        <input type="text" id="edit-fullname" name="fullname" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-dob">Date of Birth</label>
+                        <input type="date" id="edit-dob" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-gender">Gender</label>
+                        <select id="edit-gender" name="gender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-phone">Indian Mobile Number</label>
+                        <div class="phone-input-group">
+                            <span class="phone-prefix">+91</span>
+                            <input type="tel" id="edit-phone" name="phone" pattern="(?:\+91)?[0-9]{10}" maxlength="13" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-email">Email Address</label>
+                        <input type="email" id="edit-email" name="email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-address">Address</label>
+                    <input type="text" id="edit-address" name="address" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto;">Save Patient Details</button>
+            </form>
+        </div>
+
+        <!-- APPOINTMENT HISTORY -->
+        <div class="table-card">
+            <h3>Appointment History</h3>
+            <div class="filter-bar" id="appointment-filters">
+                <button type="button" class="filter-link active" data-status="All">All</button>
+                <button type="button" class="filter-link" data-status="Pending">Pending</button>
+                <button type="button" class="filter-link" data-status="Confirmed">Confirmed</button>
+                <button type="button" class="filter-link" data-status="Completed">Completed</button>
+                <button type="button" class="filter-link" data-status="Cancelled">Cancelled</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Department</th>
+                        <th>Assigned Doctor (ID)</th>
+                        <th>Date &amp; Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="appointments-body">
+                    <tr><td colspan="6">Loading appointments...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PRESCRIPTION HISTORY -->
+        <div class="table-card">
+            <h3>Prescription History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Prescription ID</th>
+                        <th>Doctor Name</th>
+                        <th>Related Appointment</th>
+                        <th>Prescription Date</th>
+                        <th>Diagnosis &amp; Medicines</th>
+                    </tr>
+                </thead>
+                <tbody id="prescriptions-body">
+                    <tr><td colspan="5">Loading prescriptions...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- BILLING & PAYMENT HISTORY -->
+        <div class="table-card">
+            <h3>Billing &amp; Payment History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Payment ID</th>
+                        <th>Related Appointment</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Status</th>
+                        <th>Payment / Bill Date</th>
+                    </tr>
+                </thead>
+                <tbody id="payments-body">
+                    <tr><td colspan="7">Loading billing records...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="admin-patients.html" style="color: #d87093; font-weight: bold;">&larr; Back to Patient Management</a>
+        </div>
+    </div>
+
+    <!-- DEACTIVATION CONFIRMATION MODAL -->
+    <div id="deactivate-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <h3 id="modal-title">Confirm Account Deactivation</h3>
+            <p>Deactivating this patient account will immediately prevent login and invalidate active sessions. All existing appointments, prescriptions, bills, and payment records will remain preserved in the hospital system.</p>
+            <div class="modal-actions">
+                <button type="button" id="cancel-deactivate-btn" class="btn btn-secondary">Cancel</button>
+                <button type="button" id="confirm-deactivate-btn" class="btn btn-primary" style="width: auto;">Deactivate Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Swarg Hospital</h3>
+                <p>Quality healthcare with care and compassion.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../home/index.html">Home</a></li>
+                    <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                    <li><a href="admin-patients.html">Patient Management</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Phone: +91 XXXXX XXXXX</p>
+                <p>Email: swarg@example.com</p>
+                <p>Address: Mathura, Uttar Pradesh</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Swarg Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var params = new URLSearchParams(window.location.search);
+            var patientId = (params.get("patientId") || "").trim();
+
+            var feedback = document.getElementById("profile-feedback");
+            var personalBody = document.getElementById("personal-info-body");
+            var statusActions = document.getElementById("account-status-actions");
+            var editForm = document.getElementById("edit-patient-form");
+            var dobInput = document.getElementById("edit-dob");
+            var phoneInput = document.getElementById("edit-phone");
+            var aptBody = document.getElementById("appointments-body");
+            var rxBody = document.getElementById("prescriptions-body");
+            var payBody = document.getElementById("payments-body");
+            var filterBtns = document.querySelectorAll("#appointment-filters button");
+            var modal = document.getElementById("deactivate-modal");
+            var cancelModalBtn = document.getElementById("cancel-deactivate-btn");
+            var confirmModalBtn = document.getElementById("confirm-deactivate-btn");
+
+            var now = new Date();
+            var today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            dobInput.max = today;
+
+            function showBanner(type, message) {
+                feedback.className = "feedback-banner " + type;
+                feedback.textContent = message;
+            }
+
+            function formatDate(iso) {
+                if (!iso) return "-";
+                var d = new Date(iso);
+                if (Number.isNaN(d.getTime())) return String(iso);
+                return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+            }
+
+            function apiFetch(url, options) {
+                return fetch(url, Object.assign({ credentials: "same-origin" }, options || {}))
+                    .then(function (res) {
+                        if (res.status === 401) {
+                            window.location.href = "admin-login.html?message=" + encodeURIComponent("Please log in as administrator.");
+                            return null;
+                        }
+                        return res.json().then(function (data) {
+                            if (!res.ok) throw new Error(data.error || "Request failed.");
+                            return data;
+                        });
+                    });
+            }
+
+            function setEmptyRow(tbody, cols, msg) {
+                tbody.innerHTML = "";
+                var tr = document.createElement("tr");
+                var td = document.createElement("td");
+                td.colSpan = cols;
+                td.textContent = msg;
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+            }
+
+            function addInfoRow(container, label, value, valueClass) {
+                var row = document.createElement("div");
+                row.className = "info-row";
+                var lbl = document.createElement("span");
+                lbl.className = "info-label";
+                lbl.textContent = label;
+                var val = document.createElement("span");
+                val.className = "info-value" + (valueClass ? " " + valueClass : "");
+                val.textContent = value;
+                row.appendChild(lbl);
+                row.appendChild(val);
+                container.appendChild(row);
+            }
+
+            function renderProfile(pat) {
+                personalBody.innerHTML = "";
+                addInfoRow(personalBody, "Patient ID:", pat.patientId);
+                addInfoRow(personalBody, "Full Name:", pat.fullName);
+                addInfoRow(personalBody, "Date of Birth:", pat.dateOfBirth || "-");
+                addInfoRow(personalBody, "Gender:", pat.gender || "-");
+                addInfoRow(personalBody, "Mobile Number:", pat.phone ? "+91 " + pat.phone : "-");
+                addInfoRow(personalBody, "Email:", pat.email || "-");
+                addInfoRow(personalBody, "Address:", pat.address || "-");
+                addInfoRow(personalBody, "Registration Date:", formatDate(pat.createdAt));
+                addInfoRow(personalBody, "Account Status:", pat.status, pat.active ? "status-active" : "status-inactive");
+
+                document.getElementById("edit-patient-id").value = pat.patientId;
+                document.getElementById("edit-fullname").value = pat.fullName || "";
+                document.getElementById("edit-dob").value = pat.dateOfBirth || "";
+                document.getElementById("edit-gender").value = pat.gender || "Male";
+                document.getElementById("edit-phone").value = pat.phone || "";
+                document.getElementById("edit-email").value = pat.email || "";
+                document.getElementById("edit-address").value = pat.address || "";
+
+                statusActions.innerHTML = "";
+                var toggleBtn = document.createElement("button");
+                toggleBtn.type = "button";
+                toggleBtn.className = pat.active ? "btn btn-secondary" : "btn btn-primary";
+                toggleBtn.style.width = "auto";
+                toggleBtn.textContent = pat.active ? "Deactivate Patient Account" : "Activate Patient Account";
+                toggleBtn.addEventListener("click", function () {
+                    if (pat.active) {
+                        modal.classList.add("open");
+                    } else {
+                        updateAccountStatus(true);
+                    }
+                });
+                statusActions.appendChild(toggleBtn);
+            }
+
+            function updateAccountStatus(nextActive) {
+                apiFetch("/api/admin/patients/status", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ patientId: patientId, active: nextActive })
+                }).then(function (data) {
+                    if (!data) return;
+                    modal.classList.remove("open");
+                    renderProfile(data.patient);
+                    showBanner("success", data.message);
+                }).catch(function (err) {
+                    modal.classList.remove("open");
+                    showBanner("error", err.message);
+                });
+            }
+
+            function loadAppointments(status) {
+                setEmptyRow(aptBody, 6, "Loading appointments...");
+                apiFetch("/api/admin/patients/appointments?patientId=" + encodeURIComponent(patientId) + "&status=" + encodeURIComponent(status || "All"))
+                    .then(function (data) {
+                        if (!data) return;
+                        var list = data.appointments || [];
+                        aptBody.innerHTML = "";
+                        if (!list.length) {
+                            setEmptyRow(aptBody, 6, "No appointments found for this filter.");
+                            return;
+                        }
+                        list.forEach(function (apt) {
+                            var tr = document.createElement("tr");
+                            var cells = [
+                                apt.appointmentId,
+                                apt.department,
+                                apt.doctorId ? ((apt.doctorName || "Doctor") + " (" + apt.doctorId + ")") : (apt.doctor || "Not Assigned"),
+                                formatDate(apt.date) + " " + (apt.time || ""),
+                                apt.reason || "-",
+                                apt.status || "Pending"
+                            ];
+                            cells.forEach(function (text) {
+                                var td = document.createElement("td");
+                                td.textContent = text;
+                                tr.appendChild(td);
+                            });
+                            aptBody.appendChild(tr);
+                        });
+                    })
+                    .catch(function (err) {
+                        setEmptyRow(aptBody, 6, err.message);
+                    });
+            }
+
+            function loadPrescriptions() {
+                setEmptyRow(rxBody, 5, "Loading prescriptions...");
+                apiFetch("/api/admin/patients/prescriptions?patientId=" + encodeURIComponent(patientId))
+                    .then(function (data) {
+                        if (!data) return;
+                        var list = data.prescriptions || [];
+                        rxBody.innerHTML = "";
+                        if (!list.length) {
+                            setEmptyRow(rxBody, 5, "No prescriptions recorded for this patient.");
+                            return;
+                        }
+                        list.forEach(function (rx) {
+                            var tr = document.createElement("tr");
+                            var cells = [
+                                rx.prescriptionId || "-",
+                                rx.doctorName || rx.doctorId || "Doctor",
+                                rx.appointmentId || "-",
+                                formatDate(rx.createdAt),
+                                "Diagnosis: " + (rx.diagnosis || "-") + " | Medicines: " + (rx.medicines || "-")
+                            ];
+                            cells.forEach(function (text) {
+                                var td = document.createElement("td");
+                                td.textContent = text;
+                                tr.appendChild(td);
+                            });
+                            rxBody.appendChild(tr);
+                        });
+                    })
+                    .catch(function (err) {
+                        setEmptyRow(rxBody, 5, err.message);
+                    });
+            }
+
+            function loadPayments() {
+                setEmptyRow(payBody, 7, "Loading billing records...");
+                apiFetch("/api/admin/patients/payments?patientId=" + encodeURIComponent(patientId))
+                    .then(function (data) {
+                        if (!data) return;
+                        var list = data.payments || [];
+                        payBody.innerHTML = "";
+                        if (!list.length) {
+                            setEmptyRow(payBody, 7, "No billing or payment records found for this patient.");
+                            return;
+                        }
+                        list.forEach(function (pay) {
+                            var tr = document.createElement("tr");
+                            var cells = [
+                                pay.billId || "-",
+                                pay.paymentId || "-",
+                                pay.appointmentId || "-",
+                                "₹" + (pay.amount || "0"),
+                                pay.paymentMethod || "-",
+                                pay.status || "-",
+                                formatDate(pay.paymentDate || pay.billDate || pay.createdAt)
+                            ];
+                            cells.forEach(function (text) {
+                                var td = document.createElement("td");
+                                td.textContent = text;
+                                tr.appendChild(td);
+                            });
+                            payBody.appendChild(tr);
+                        });
+                    })
+                    .catch(function (err) {
+                        setEmptyRow(payBody, 7, err.message);
+                    });
+            }
+
+            if (!patientId) {
+                personalBody.innerHTML = "<p>No Patient ID was specified.</p>";
+                editForm.style.display = "none";
+                setEmptyRow(aptBody, 6, "No patient selected.");
+                setEmptyRow(rxBody, 5, "No patient selected.");
+                setEmptyRow(payBody, 7, "No patient selected.");
+                showBanner("error", "Please select a patient from Patient Management.");
+                return;
+            }
+
+            phoneInput.addEventListener("input", function () {
+                var val = phoneInput.value.trim().replace(/\s+/g, "");
+                phoneInput.setCustomValidity(/^(?:\+91)?\d{10}$/.test(val) ? "" : "Enter a valid 10-digit Indian mobile number.");
+            });
+
+            dobInput.addEventListener("input", function () {
+                dobInput.setCustomValidity(dobInput.value && dobInput.value > today ? "Date of birth cannot be in the future." : "");
+            });
+
+            editForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                var payload = {
+                    patientId: patientId,
+                    fullName: document.getElementById("edit-fullname").value.trim(),
+                    dateOfBirth: dobInput.value.trim(),
+                    gender: document.getElementById("edit-gender").value.trim(),
+                    phone: phoneInput.value.trim(),
+                    email: document.getElementById("edit-email").value.trim(),
+                    address: document.getElementById("edit-address").value.trim()
+                };
+                apiFetch("/api/admin/patients/update", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                }).then(function (data) {
+                    if (!data) return;
+                    renderProfile(data.patient);
+                    showBanner("success", data.message);
+                }).catch(function (err) {
+                    showBanner("error", err.message);
+                });
+            });
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    filterBtns.forEach(function (b) { b.classList.remove("active"); });
+                    btn.classList.add("active");
+                    loadAppointments(btn.dataset.status);
+                });
+            });
+
+            cancelModalBtn.addEventListener("click", function () {
+                modal.classList.remove("open");
+            });
+
+            confirmModalBtn.addEventListener("click", function () {
+                updateAccountStatus(false);
+            });
+
+            apiFetch("/api/admin/patients/detail?patientId=" + encodeURIComponent(patientId))
+                .then(function (data) {
+                    if (!data) return;
+                    renderProfile(data.patient);
+                    loadAppointments("All");
+                    loadPrescriptions();
+                    loadPayments();
+                })
+                .catch(function (err) {
+                    personalBody.innerHTML = "<p>Patient record could not be loaded.</p>";
+                    editForm.style.display = "none";
+                    setEmptyRow(aptBody, 6, "Unavailable.");
+                    setEmptyRow(rxBody, 5, "Unavailable.");
+                    setEmptyRow(payBody, 7, "Unavailable.");
+                    showBanner("error", err.message);
+                });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receptionist Dashboard - Swarg Hospital</title>
+    <link rel="stylesheet" href="css/receptionist.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Swarg Hospital</div>
+            <ul class="nav-links">
+                <li><a href="../home/index.html">Home</a></li>
+                <li><a href="receptionist-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="#online-requests-section">Online Requests</a></li>
+                <li><a href="#walkin-section">Walk-in Registration</a></li>
+                <li><a href="#queue-section">Patient Queue</a></li>
+                <li><a href="#billing-section">Billing</a></li>
+                <li><a href="/api/receptionists/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-container" style="max-width: 1180px;">
+        <h2 class="page-title">Receptionist Front-Desk Dashboard</h2>
+        <p class="form-message" role="status">{{message}}</p>
+
+        <div class="doctor-profile-card">
+            <h3>Welcome, {{receptionistName}}</h3>
+            <p><strong>Receptionist ID:</strong> {{receptionistId}} &nbsp;|&nbsp; Front-Desk Intake, Forwarding &amp; Billing Portal</p>
+        </div>
+
+        <!-- A. DASHBOARD OVERVIEW -->
+        <div class="metrics-grid">
+            <div class="metric-box">
+                <div class="metric-number">{{patientsRegisteredToday}}</div>
+                <div class="metric-label">Patients Registered Today</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{onlineRequestsCount}}</div>
+                <div class="metric-label">Online Appointment Requests</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{walkInTodayCount}}</div>
+                <div class="metric-label">Walk-in Patients Today</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{waitingForStaffCount}}</div>
+                <div class="metric-label">Waiting for Staff</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{processingCount}}</div>
+                <div class="metric-label">Processing by Staff</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{assignedToDoctorsCount}}</div>
+                <div class="metric-label">Assigned to Doctors</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{confirmedTodayCount}}</div>
+                <div class="metric-label">Today's Confirmed Visits</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{completedVisitsCount}}</div>
+                <div class="metric-label">Completed Visits</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{cancelledVisitsCount}}</div>
+                <div class="metric-label">Cancelled Appointments</div>
+            </div>
+        </div>
+
+        <!-- D. PATIENT & VISIT SEARCH -->
+        <div class="table-card" id="search-section">
+            <h3>Patient &amp; Visit Search</h3>
+            <form action="receptionist-dashboard.html#search-section" method="GET" class="toolbar-form">
+                <div class="form-group">
+                    <label for="search-query">Search by Patient Name, Patient ID, Mobile Number, or Appointment / Visit ID</label>
+                    <input type="text" id="search-query" name="q" value="{{searchQuery}}" placeholder="e.g. Aditi, SWG-P-1001, 9876543210, or APT-...">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto;">Search</button>
+                <a href="receptionist-dashboard.html#search-section" class="btn btn-secondary" style="width: auto;">Clear</a>
+            </form>
+            {{searchResultsContent}}
+        </div>
+
+        <!-- B. ONLINE APPOINTMENT REQUESTS -->
+        <div class="table-card" id="online-requests-section">
+            <h3>Online Appointment Requests</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Appointment ID</th>
+                        <th>Patient ID</th>
+                        <th>Patient Name</th>
+                        <th>Mobile Number</th>
+                        <th>Department</th>
+                        <th>Requested Date</th>
+                        <th>Preferred Time</th>
+                        <th>Reason for Visit</th>
+                        <th>Status / Doctor</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>{{onlineRequestRows}}</tbody>
+            </table>
+        </div>
+
+        <!-- C. WALK-IN PATIENT REGISTRATION -->
+        <div class="table-card" id="walkin-section">
+            <h3>Register Walk-in Patient</h3>
+            <p class="demo-notice">Search existing patients above first to link a returning walk-in patient to their permanent Patient ID, or enter details below (matching mobile/email links automatically if already registered).</p>
+            <form action="/api/receptionist/walkin" method="POST" data-demo-form="walkin" id="walkin-form">
+                <input type="hidden" id="walkin-existing-id" name="existing-patient-id" value="{{walkinExistingPatientId}}">
+                {{walkinLinkedBanner}}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="walkin-fullname">Patient Name</label>
+                        <input type="text" id="walkin-fullname" name="fullname" value="{{walkinFullName}}" placeholder="Enter Patient Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="walkin-phone">Indian Mobile Number</label>
+                        <div class="phone-input-group">
+                            <span class="phone-prefix">+91</span>
+                            <input type="tel" id="walkin-phone" name="phone" value="{{walkinPhone}}" placeholder="10-digit mobile number" pattern="(?:\+91)?[0-9]{10}" maxlength="13" inputmode="tel" data-indian-mobile="strict" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="walkin-email">Email Address (Optional)</label>
+                        <input type="email" id="walkin-email" name="email" value="{{walkinEmail}}" placeholder="Enter Email (optional)">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="walkin-dob">Date of Birth (or Age below)</label>
+                        <input type="date" id="walkin-dob" name="dob" value="{{walkinDob}}" max="{{maxDate}}">
+                    </div>
+                    <div class="form-group">
+                        <label for="walkin-age">Age (Years)</label>
+                        <input type="number" id="walkin-age" name="age" value="{{walkinAge}}" min="0" max="120" placeholder="e.g. 32">
+                    </div>
+                    <div class="form-group">
+                        <label for="walkin-gender">Gender</label>
+                        <select id="walkin-gender" name="gender" required>
+                            {{walkinGenderOptions}}
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="walkin-address">Address</label>
+                    <input type="text" id="walkin-address" name="address" value="{{walkinAddress}}" placeholder="Enter Residential Address" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="walkin-department">Department Required</label>
+                        <select id="walkin-department" name="department" required>{{activeDepartmentOptions}}</select>
+                    </div>
+                    <div class="form-group">
+                        <label for="walkin-date">Visit Date</label>
+                        <input type="date" id="walkin-date" name="date" value="{{todayDate}}" min="{{todayDate}}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="walkin-time">Preferred Time</label>
+                        <select id="walkin-time" name="time" required>
+                            <option value="">Select Time Slot</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="06:00 PM">06:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="walkin-type">Visit Type</label>
+                        <input type="text" id="walkin-type" name="visit-type" value="Walk-in" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="walkin-reason">Reason for Visit</label>
+                    <textarea id="walkin-reason" name="reason" rows="2" placeholder="Describe symptoms or purpose of visit" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto;">Register Walk-in Visit</button>
+            </form>
+        </div>
+
+        <!-- E. PATIENT QUEUE MANAGEMENT -->
+        <div class="table-card" id="queue-section">
+            <h3>Patient Queue Management</h3>
+            <div class="filter-bar">
+                {{queueFilterLinks}}
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Visit / Apt ID</th>
+                        <th>Visit Type</th>
+                        <th>Patient Name (ID)</th>
+                        <th>Department</th>
+                        <th>Visit Date &amp; Time</th>
+                        <th>Assigned Doctor</th>
+                        <th>Current Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>{{queueRows}}</tbody>
+            </table>
+        </div>
+
+        <!-- F. BILLING & PAYMENT RECORDS -->
+        <div class="metrics-grid" id="billing-section">
+            <div class="metric-box">
+                <div class="metric-number">{{totalBills}}</div>
+                <div class="metric-label">Total Bills</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{pendingBills}}</div>
+                <div class="metric-label">Pending Bills</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">{{paidBills}}</div>
+                <div class="metric-label">Paid Bills</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-number">₹{{totalCollected}}</div>
+                <div class="metric-label">Total Amount Collected</div>
+            </div>
+        </div>
+        <div class="table-card">
+            <h3>Billing &amp; Payment Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Patient Name</th>
+                        <th>Patient ID</th>
+                        <th>Appointment ID</th>
+                        <th>Description</th>
+                        <th>Bill Date</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>{{billRows}}</tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Swarg Hospital</h3>
+                <p>Quality healthcare with care and compassion.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../home/index.html">Home</a></li>
+                    <li><a href="receptionist-dashboard.html">Receptionist Dashboard</a></li>
+                    <li><a href="#billing-section">Billing &amp; Payments</a></li>
+                    <li><a href="../home/index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Phone: +91 XXXXX XXXXX</p>
+                <p>Email: swarg@example.com</p>
+                <p>Address: Mathura, Uttar Pradesh</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Swarg Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../shared/js/basic.js"></script>
+</body>
+</html>

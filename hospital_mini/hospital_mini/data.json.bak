@@ -1,0 +1,364 @@
+{
+  "patients": [
+    {
+      "patientId": "cyber02adi@gmail.com",
+      "fullName": "Aditya",
+      "dateOfBirth": "2000-08-20",
+      "gender": "Male",
+      "phone": "9258725275",
+      "email": "cyber02adi@gmail.com",
+      "address": "47 PP nagar sikandra",
+      "passwordHash": "38dd5714f1ed32457250597c099d4e1f:486f5bdeddf2f0e8a72b494895e5f60dd8dc52e470867cff842f101a04a0015a73a34402a4c09be14c1a553442204e0215346f410f1f996e2baf488456acb3c6",
+      "createdAt": "2026-10-28T20:12:54.098Z"
+    },
+    {
+      "patientId": "abc321",
+      "fullName": "shreyash",
+      "dateOfBirth": "2006-12-03",
+      "gender": "Male",
+      "phone": "7985833875",
+      "email": "shreyash007player@gmail.com",
+      "address": "m54 new civil lines",
+      "passwordHash": "f119d2c72310f22292732dcb63b5a976:d384964b4ecad3dc32ecb3562c9e49401dc1bd985a9b34050b1cfd919db0b4817c57d8345364b9de650f8e058140e744ab44143fe54d991be0ff3ef608720cc6",
+      "createdAt": "2026-10-28T20:15:19.896Z"
+    },
+    {
+      "patientId": "dom",
+      "fullName": ";nae",
+      "dateOfBirth": "2006-10-20",
+      "gender": "Male",
+      "phone": "29441584",
+      "email": "a@gmail.com",
+      "address": "VILLEGE ONERA, KHATOTA",
+      "passwordHash": "532a07b3824c4dd12d66d48f626db693:9effecfd5a0df9019a46267a3fb742aa173b0dc1c126a0520edd42fe3e74bd48c21ff43d30a68677dc0038288c36f318fbac0de15b90b95660f6c5ec2f9d5044",
+      "createdAt": "2026-10-31T09:17:53.967Z"
+    },
+    {
+      "patientId": "002",
+      "fullName": "idk",
+      "dateOfBirth": "2006-10-20",
+      "gender": "Male",
+      "phone": "1234567890",
+      "email": "b@gmail.com",
+      "address": "VILLEGE ONERA, KHATOTA",
+      "passwordHash": "ea805cd4e3539da03b59b33b70b72e39:d99833402a3f9a82e3e4f98010cbae1964e3fd2b447f132cfbd5a4ad52d610833bc14cfa8fa5a084f2835c728d0dc16ffadc38bf9baedee577fafb02421349ad",
+      "createdAt": "2026-11-02T07:59:04.247Z"
+    },
+    {
+      "patientId": "SWG-P-1001",
+      "fullName": "Aditi Thakur",
+      "dateOfBirth": "2005-04-16",
+      "gender": "Female",
+      "phone": "8467084154",
+      "email": "aditi.thakur2616@gmail.com",
+      "address": "pata nahi",
+      "passwordHash": "3028b1412d95654bdfbf1460a8b91c11:d6bf66f98a80be7ffba6105c8e2aa522ca91a5091fd277b28a48e977189e667bd0283d3e8a02d688c8dd459251ac44c8b39a01c1bcead48254d38cbf4960ba4b",
+      "createdAt": "2026-11-25T05:17:22.784Z"
+    }
+  ],
+  "doctors": [
+    {
+      "doctorId": "2415",
+      "fullName": "adi",
+      "department": "Cardiology",
+      "qualification": "MBBS",
+      "phone": "9258725275",
+      "email": "cyber02adi@gmail.com",
+      "passwordHash": "a0cede0c766c12a57711779c5d923798:906a1c0d7578d5622d1bfbb8d69e05f79bfedc4b2e61ae6befef57adf641acbfabccb8d9de09ea0d886a4c7523eb650c1121799d47c05cfd6b46e649c95c5229",
+      "createdAt": "2026-10-28T20:57:03.551Z"
+    },
+    {
+      "doctorId": "1001",
+      "fullName": "Ramdev",
+      "department": "General Medicine",
+      "qualification": "MBBS",
+      "phone": "9148535434",
+      "email": "babaramdev@gmail.com",
+      "passwordHash": "011313df313d16ed77de07006c573ad6:29b3762c2fed7ca8158645837f1c3e0c1fb85460be7f91a9e69b190a1919a7100047289261a1ad826678041dd5325850d8c787832fb69549b259228fdca14fc5",
+      "createdAt": "2026-10-29T03:35:34.923Z"
+    },
+    {
+      "doctorId": "11111",
+      "fullName": "akash",
+      "department": "Cardiology",
+      "qualification": "mbbs",
+      "phone": "1234567890",
+      "email": "sdjfvj@gmail.com",
+      "passwordHash": "fb15951eb3a985ce8f25c5adb66cf2b5:1010de626e54e5d46cf2f0cb2abe755be39b540b2a6b5bf742cd391d065ae1d1c761cfbc60d56d412c0951801476c6e152d95c88793c164395b55729d783d234",
+      "createdAt": "2026-11-02T08:02:32.961Z"
+    },
+    {
+      "doctorId": "123",
+      "fullName": "Aditi Thakur",
+      "department": "Cardiology",
+      "qualification": "MBBS",
+      "phone": "8467084154",
+      "email": "aditi.thakur2616@gmail.com",
+      "passwordHash": "4950497d118d3824e4e2020b8e213cfc:cc8be7fb09a883b3758077aa57237cc5c40424f517c667717934e9ec3c0372ba7309c5ea029500e2d3261b3730dba661c9afd9e98af88c847cd642ccf355d96a",
+      "createdAt": "2026-11-24T18:36:14.409Z"
+    },
+    {
+      "applicationId": "DOCREQ-1795584315095-7685b2",
+      "doctorId": null,
+      "fullName": "adi",
+      "department": "Cardiology",
+      "qualification": "NONE",
+      "phone": "7258725275",
+      "email": "adi@gmail.com",
+      "passwordHash": "f46e93cbea22aa098926bba630207cff:d58fdd10bc89f0c8bfe7645066e9efb3116cba50fb3607884c8aa1004592c643d504f1b4cba97ae18c1acd3e5a9661d7804f1daeaa557a9ddb923242174d90d2",
+      "status": "Pending Verification",
+      "createdAt": "2026-11-25T05:25:15.229Z"
+    }
+  ],
+  "appointments": [
+    {
+      "appointmentId": "A-1793243939264-b83c",
+      "patientId": "cyber02adi@gmail.com",
+      "patientName": "adi",
+      "age": 20,
+      "gender": "Male",
+      "phone": "9148535434",
+      "email": "cyber02adi@gmail.com",
+      "department": "Cardiology",
+      "doctor": "Dr. Rahul Sharma - Cardiology",
+      "date": "2006-08-20",
+      "time": "02:00 PM",
+      "reason": "fever",
+      "fee": "500",
+      "status": "Booked",
+      "createdAt": "2026-10-29T03:18:59.264Z"
+    },
+    {
+      "appointmentId": "A-1793244716175-d05d",
+      "patientId": "cyber02adi@gmail.com",
+      "patientName": "Aditya",
+      "doctorId": "2415",
+      "doctorName": "adi",
+      "department": "Cardiology",
+      "date": "2026-10-30",
+      "time": "02:00 PM",
+      "reason": "fever",
+      "fee": "500",
+      "status": "Booked",
+      "createdAt": "2026-10-29T03:31:56.176Z"
+    },
+    {
+      "appointmentId": "A-1793245062513-c197",
+      "patientId": "cyber02adi@gmail.com",
+      "patientName": "Aditya",
+      "doctorId": "1001",
+      "doctorName": "Ramdev",
+      "department": "General Medicine",
+      "date": "2026-10-30",
+      "time": "02:00 PM",
+      "reason": "headache",
+      "fee": "500",
+      "status": "Booked",
+      "createdAt": "2026-10-29T03:37:42.513Z"
+    },
+    {
+      "appointmentId": "APT-1793296544469-6ba75f",
+      "patientId": "cyber02adi@gmail.com",
+      "patientName": "Aditya",
+      "doctorId": "1001",
+      "doctorName": "Ramdev",
+      "department": "General Medicine",
+      "date": "2026-10-30",
+      "time": "02:00 PM",
+      "reason": "headache",
+      "fee": "500",
+      "status": "Booked",
+      "createdAt": "2026-10-29T17:55:44.469Z"
+    },
+    {
+      "appointmentId": "APT-1793606749604-299525",
+      "patientId": "002",
+      "patientName": "idk",
+      "doctorId": "11111",
+      "doctorName": "akash",
+      "department": "Cardiology",
+      "date": "2026-12-20",
+      "time": "02:00 PM",
+      "reason": "fever",
+      "fee": "500",
+      "status": "Booked",
+      "createdAt": "2026-11-02T08:05:49.605Z"
+    },
+    {
+      "appointmentId": "APT-1795583891592-75baac",
+      "patientId": "SWG-P-1001",
+      "patientName": "Aditi Thakur",
+      "doctorId": null,
+      "doctorName": null,
+      "department": "Cardiology",
+      "date": "2026-11-27",
+      "time": "11:00 AM",
+      "reason": "pata nahi bhai",
+      "fee": "500",
+      "status": "Pending",
+      "createdAt": "2026-11-25T05:18:11.592Z"
+    }
+  ],
+  "payments": [
+    {
+      "paymentId": "PAY-1793243945535-d885",
+      "patientId": "P-1001",
+      "amount": "500",
+      "paymentMethod": "UPI",
+      "status": "Recorded (demo)",
+      "createdAt": "2026-10-29T03:19:05.535Z"
+    },
+    {
+      "paymentId": "PAY-1793244727202-5165",
+      "appointmentId": "A-1793244716175-d05d",
+      "patientId": "cyber02adi@gmail.com",
+      "amount": "500",
+      "paymentMethod": "Cash",
+      "status": "Recorded (demo)",
+      "createdAt": "2026-10-29T03:32:07.202Z"
+    },
+    {
+      "paymentId": "PAY-1793245067020-9edc",
+      "appointmentId": "A-1793245062513-c197",
+      "patientId": "cyber02adi@gmail.com",
+      "amount": "500",
+      "paymentMethod": "Card",
+      "status": "Recorded (demo)",
+      "createdAt": "2026-10-29T03:37:47.020Z"
+    }
+  ],
+  "prescriptions": [
+    {
+      "prescriptionId": "RX-1793244777701-e0fb",
+      "appointmentId": "A-1793244716175-d05d",
+      "patientId": "cyber02adi@gmail.com",
+      "doctorId": "2415",
+      "diagnosis": "go to sleep man.",
+      "medicines": "go to sleep boie.",
+      "createdAt": "2026-10-29T03:32:57.701Z"
+    },
+    {
+      "prescriptionId": "RX-1793245148617-67e3",
+      "appointmentId": "A-1793245062513-c197",
+      "patientId": "cyber02adi@gmail.com",
+      "doctorId": "1001",
+      "diagnosis": "Patanjali Chyawanprash",
+      "medicines": "Patanjali Chyawanprash",
+      "createdAt": "2026-10-29T03:39:08.618Z"
+    }
+  ],
+  "staffDuties": [
+    {
+      "dutyId": "DUTY-1001",
+      "staffId": "STF-1001",
+      "department": "Cardiology",
+      "dutyDate": "2026-11-25",
+      "shift": "Morning (08:00 AM - 02:00 PM)",
+      "status": "Scheduled"
+    },
+    {
+      "dutyId": "DUTY-1002",
+      "staffId": "STF-1001",
+      "department": "Cardiology",
+      "dutyDate": "2026-11-26",
+      "shift": "Evening (02:00 PM - 08:00 PM)",
+      "status": "Scheduled"
+    },
+    {
+      "dutyId": "DUTY-1003",
+      "staffId": "STF-1002",
+      "department": "General Medicine",
+      "dutyDate": "2026-11-25",
+      "shift": "Night (08:00 PM - 08:00 AM)",
+      "status": "Scheduled"
+    }
+  ],
+  "receptionists": [
+    {
+      "receptionistId": "REC-1001",
+      "fullName": "Priya Sharma",
+      "phone": "9800001001",
+      "passwordHash": "8a121ae7552880ac68d971e6f3898fc6:b8bf10f3323110d8760d75aff210caf58e323febe2f6cad84486702438bcaf436488c5223590daad7483d385735ac2b998568b796c784efa888cb5958e7665c5",
+      "active": true
+    }
+  ],
+  "staff": [
+    {
+      "staffId": "STF-1001",
+      "fullName": "Anjali Verma",
+      "department": "Cardiology",
+      "phone": "9800002001",
+      "passwordHash": "6188255d4754fce500517061ef30b9a2:bee76d3ef8078f50926256a5169a3811f235cd61be095409d47efd022a7291a03c474dd606cf15987ef314b79b411d6408e7e233faaa9df62a1eadfcef331166",
+      "active": true
+    },
+    {
+      "staffId": "STF-1002",
+      "fullName": "Rohan Mehta",
+      "department": "General Medicine",
+      "phone": "9800002002",
+      "passwordHash": "d68ada26e053651c42688ca242d02156:17a4922b2b0c86b0acb86093c2581bc22baf570061a2c95ab6d85c7e75e1187106223ee33a34832f27f202fed4aaa164b196ed7063b74bf8f53a56ad246ff5cb",
+      "active": true
+    },
+    {
+      "applicationId": "STFREQ-1795583651957-aae57c",
+      "staffId": null,
+      "fullName": "pta nahi",
+      "department": "Cardiology",
+      "designation": "attendent",
+      "phone": "8467084154",
+      "email": "aditi.thakur2616@gmail.com",
+      "passwordHash": "065434055aa26b57522af88aef720d41:b8718fb911d020adf9ba950234ff8a7a6868644953a34c1d08f8f03cd8973dc07ab662f48ae9b320e54f04a5fd5e180ce9444bdb05bb68bfe278c55b6c991d63",
+      "status": "Pending Verification",
+      "active": false,
+      "createdAt": "2026-11-25T05:14:12.088Z"
+    }
+  ],
+  "departments": [
+    {
+      "departmentId": "DEPT-1001",
+      "name": "Cardiology",
+      "description": "Heart and cardiovascular care.",
+      "active": true
+    },
+    {
+      "departmentId": "DEPT-1002",
+      "name": "Neurology",
+      "description": "Brain, spine, and nerve care.",
+      "active": true
+    },
+    {
+      "departmentId": "DEPT-1003",
+      "name": "Gynecology",
+      "description": "Women's health and maternity care.",
+      "active": true
+    },
+    {
+      "departmentId": "DEPT-1004",
+      "name": "Orthopedics",
+      "description": "Bone, joint, and musculoskeletal care.",
+      "active": true
+    },
+    {
+      "departmentId": "DEPT-1005",
+      "name": "Pediatrics",
+      "description": "Child and infant healthcare.",
+      "active": true
+    },
+    {
+      "departmentId": "DEPT-1006",
+      "name": "General Medicine",
+      "description": "General diagnosis and primary care.",
+      "active": true
+    }
+  ],
+  "admins": [
+    {
+      "adminId": "SWG-A-1001",
+      "fullName": "Hospital Administrator",
+      "phone": "9800000001",
+      "passwordHash": "d89b2e1bcbfd7689c00d57a734e3c12e:8f575e8a8d6b0ef683e0571322f9a2761ae035669860e91c4f62b6febb5a7993596a7b9102a39f8d17270223450f7577e9b7282d5f1fb52b1147563323dd6ca4",
+      "active": true,
+      "createdAt": "2026-11-25T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management - Swarg Hospital</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Swarg Hospital</div>
+            <ul class="nav-links">
+                <li><a href="../home/index.html">Home</a></li>
+                <li><a href="admin-dashboard.html">Overview</a></li>
+                <li><a href="admin-patients.html" class="active">Patients</a></li>
+                <li><a href="admin-dashboard.html#doctors-section">Doctors</a></li>
+                <li><a href="admin-dashboard.html#receptionists-section">Receptionists</a></li>
+                <li><a href="admin-dashboard.html#staff-section">Staff &amp; Duties</a></li>
+                <li><a href="admin-dashboard.html#departments-section">Departments</a></li>
+                <li><a href="admin-dashboard.html#appointments-section">Appointments</a></li>
+                <li><a href="/api/admin/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-container">
+        <h2 class="page-title">Patient Management</h2>
+        <div id="patients-feedback" class="feedback-banner" role="status"></div>
+
+        <div class="table-card">
+            <h3>Registered Patients</h3>
+            <form id="patient-search-form" class="toolbar-form">
+                <div class="form-group">
+                    <label for="search-query">Search by Name, Patient ID, or Mobile Number</label>
+                    <input type="text" id="search-query" name="search" placeholder="e.g. Aditya, SWG-P-1001, or 9876543210">
+                </div>
+                <div class="form-group" style="max-width: 200px;">
+                    <label for="status-filter">Account Status</label>
+                    <select id="status-filter" name="status">
+                        <option value="all">All Accounts</option>
+                        <option value="active">Active Only</option>
+                        <option value="inactive">Inactive Only</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: auto;">Search</button>
+                <button type="button" id="reset-search-btn" class="btn btn-secondary">Reset</button>
+            </form>
+
+            <p id="patients-count" style="font-size: 13px; color: #555555; margin-bottom: 8px;"></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Full Name</th>
+                        <th>Mobile Number</th>
+                        <th>Email</th>
+                        <th>Registration Date</th>
+                        <th>Account Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="patients-table-body">
+                    <tr><td colspan="7">Loading patients...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Swarg Hospital</h3>
+                <p>Quality healthcare with care and compassion.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../home/index.html">Home</a></li>
+                    <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                    <li><a href="admin-patients.html">Patient Management</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>Phone: +91 XXXXX XXXXX</p>
+                <p>Email: swarg@example.com</p>
+                <p>Address: Mathura, Uttar Pradesh</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Swarg Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var form = document.getElementById("patient-search-form");
+            var searchInput = document.getElementById("search-query");
+            var statusSelect = document.getElementById("status-filter");
+            var resetBtn = document.getElementById("reset-search-btn");
+            var tbody = document.getElementById("patients-table-body");
+            var countEl = document.getElementById("patients-count");
+            var feedback = document.getElementById("patients-feedback");
+
+            function showError(msg) {
+                feedback.className = "feedback-banner error";
+                feedback.textContent = msg;
+            }
+
+            function clearFeedback() {
+                feedback.className = "feedback-banner";
+                feedback.textContent = "";
+            }
+
+            function formatDate(iso) {
+                if (!iso) return "-";
+                var d = new Date(iso);
+                if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+                return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+            }
+
+            function renderEmpty(message) {
+                tbody.innerHTML = "";
+                var tr = document.createElement("tr");
+                var td = document.createElement("td");
+                td.colSpan = 7;
+                td.textContent = message;
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+            }
+
+            function renderPatients(list) {
+                tbody.innerHTML = "";
+                countEl.textContent = "Showing " + list.length + (list.length === 1 ? " patient" : " patients");
+                if (!list.length) {
+                    renderEmpty("No patient records match your search.");
+                    return;
+                }
+                list.forEach(function (pat) {
+                    var tr = document.createElement("tr");
+
+                    var tdId = document.createElement("td");
+                    tdId.textContent = pat.patientId;
+                    tr.appendChild(tdId);
+
+                    var tdName = document.createElement("td");
+                    tdName.textContent = pat.fullName;
+                    tr.appendChild(tdName);
+
+                    var tdPhone = document.createElement("td");
+                    tdPhone.textContent = pat.phone ? "+91 " + pat.phone : "-";
+                    tr.appendChild(tdPhone);
+
+                    var tdEmail = document.createElement("td");
+                    tdEmail.textContent = pat.email || "-";
+                    tr.appendChild(tdEmail);
+
+                    var tdDate = document.createElement("td");
+                    tdDate.textContent = formatDate(pat.createdAt);
+                    tr.appendChild(tdDate);
+
+                    var tdStatus = document.createElement("td");
+                    tdStatus.className = pat.active ? "status-active" : "status-inactive";
+                    tdStatus.textContent = pat.status;
+                    tr.appendChild(tdStatus);
+
+                    var tdAction = document.createElement("td");
+                    var link = document.createElement("a");
+                    link.className = "btn-small";
+                    link.href = "admin-patient-details.html?patientId=" + encodeURIComponent(pat.patientId);
+                    link.textContent = "View Details";
+                    tdAction.appendChild(link);
+                    tr.appendChild(tdAction);
+
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function loadPatients() {
+                clearFeedback();
+                renderEmpty("Loading patients...");
+                var params = new URLSearchParams();
+                if (searchInput.value.trim()) params.set("search", searchInput.value.trim());
+                params.set("status", statusSelect.value || "all");
+
+                fetch("/api/admin/patients?" + params.toString(), { credentials: "same-origin" })
+                    .then(function (res) {
+                        if (res.status === 401) {
+                            window.location.href = "admin-login.html?message=" + encodeURIComponent("Please log in as administrator.");
+                            return null;
+                        }
+                        return res.json().then(function (data) {
+                            if (!res.ok) throw new Error(data.error || "Unable to load patients.");
+                            return data;
+                        });
+                    })
+                    .then(function (data) {
+                        if (data) renderPatients(data.patients || []);
+                    })
+                    .catch(function (err) {
+                        countEl.textContent = "";
+                        renderEmpty("Unable to load patients.");
+                        showError(err.message || "Failed to fetch patient records.");
+                    });
+            }
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                loadPatients();
+            });
+
+            statusSelect.addEventListener("change", loadPatients);
+
+            resetBtn.addEventListener("click", function () {
+                searchInput.value = "";
+                statusSelect.value = "all";
+                loadPatients();
+            });
+
+            loadPatients();
+        });
+    </script>
+
+</body>
+</html>
