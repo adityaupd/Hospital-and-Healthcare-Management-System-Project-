@@ -5,7 +5,7 @@ This project uses HTML5, CSS3, browser JavaScript, and a Node.js backend (`serve
 ## How to Run the Application
 
 1. Install Node.js (v18+ recommended).
-2. Open the project folder (`hospital_mini`) in VS Code or a terminal.
+2. Open the project root folder in VS Code or a terminal.
 3. Start the Node.js application server from the project root:
    ```bash
    node server.js

@@ -1,11 +1,35 @@
 const http = require("http");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 
 const root = __dirname;
-const dataFile = path.join(root, "data.json");
-const sessions = { patient: new Map(), doctor: new Map(), receptionist: new Map(), staff: new Map(), admin: new Map() };
+const bundledDataFile = path.join(root, "data.json");
+const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+const SESSION_SECRET = process.env.SESSION_SECRET || "swarg-hospital-session-secret-change-in-production";
+
+function isRootWritable() {
+    if (process.env.VERCEL || process.env.NOW_REGION) return false;
+    try {
+        fs.accessSync(root, fs.constants.W_OK);
+        return true;
+    } catch (err) {
+        return false;
+    }
+}
+
+function resolveDataFile() {
+    if (process.env.DATA_FILE) return process.env.DATA_FILE;
+    if (isRootWritable()) return bundledDataFile;
+    const tmpFile = path.join(os.tmpdir(), "swarg-hospital-data.json");
+    if (!fs.existsSync(tmpFile) && fs.existsSync(bundledDataFile)) {
+        fs.copyFileSync(bundledDataFile, tmpFile);
+    }
+    return tmpFile;
+}
+
+const dataFile = resolveDataFile();
 const emptyData = { patients: [], doctors: [], appointments: [], payments: [], prescriptions: [], staffDuties: [], receptionists: [], staff: [], departments: [], admins: [] };
 const paymentMethods = ["Cash", "UPI", "Card"];
 const allowedDutyShifts = [
@@ -95,7 +119,13 @@ function defaultStaffDuties() {
 }
 
 function readData() {
-    if (!fs.existsSync(dataFile)) fs.writeFileSync(dataFile, JSON.stringify(emptyData, null, 2));
+    if (!fs.existsSync(dataFile)) {
+        if (dataFile !== bundledDataFile && fs.existsSync(bundledDataFile)) {
+            fs.copyFileSync(bundledDataFile, dataFile);
+        } else {
+            fs.writeFileSync(dataFile, JSON.stringify(emptyData, null, 2));
+        }
+    }
     const data = JSON.parse(fs.readFileSync(dataFile, "utf8").replace(/^\uFEFF/, ""));
     const hadStaffDuties = Array.isArray(data.staffDuties);
     const hadDepartments = Array.isArray(data.departments) && data.departments.length > 0;
@@ -172,7 +202,49 @@ function sanitizePatient(patient) {
         status: active ? "Active" : "Inactive"
     };
 }
+function parseRequestBodyText(body, contentType) {
+    if (contentType.indexOf("application/json") >= 0) {
+        if (!body.trim()) return {};
+        try {
+            const parsed = JSON.parse(body);
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+                const objErr = new Error("Invalid JSON request body.");
+                objErr.statusCode = 400;
+                throw objErr;
+            }
+            return parsed;
+        } catch (e) {
+            if (e && e.statusCode) throw e;
+            const jsonErr = new Error("Invalid JSON request body.");
+            jsonErr.statusCode = 400;
+            throw jsonErr;
+        }
+    }
+    return Object.fromEntries(new URLSearchParams(body));
+}
 function readForm(req) {
+    const contentType = String(req.headers["content-type"] || "").toLowerCase();
+    if (req.body !== undefined) {
+        try {
+            if (Buffer.isBuffer(req.body)) {
+                return Promise.resolve(parseRequestBodyText(req.body.toString("utf8"), contentType));
+            }
+            if (typeof req.body === "string") {
+                return Promise.resolve(parseRequestBodyText(req.body, contentType));
+            }
+            if (typeof req.body === "object" && req.body !== null && !Array.isArray(req.body)) {
+                return Promise.resolve(req.body);
+            }
+            const bodyErr = new Error("Invalid JSON request body.");
+            bodyErr.statusCode = 400;
+            return Promise.reject(bodyErr);
+        } catch (err) {
+            return Promise.reject(err);
+        }
+    }
+    if (req.readableEnded) {
+        return Promise.resolve({});
+    }
     return new Promise(function (resolve, reject) {
         let body = "";
         req.on("data", function (chunk) {
@@ -185,24 +257,11 @@ function readForm(req) {
             }
         });
         req.on("end", function () {
-            const contentType = String(req.headers["content-type"] || "").toLowerCase();
-            if (contentType.indexOf("application/json") >= 0) {
-                if (!body.trim()) return resolve({});
-                try {
-                    const parsed = JSON.parse(body);
-                    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-                        const objErr = new Error("Invalid JSON request body.");
-                        objErr.statusCode = 400;
-                        return reject(objErr);
-                    }
-                    return resolve(parsed);
-                } catch (e) {
-                    const jsonErr = new Error("Invalid JSON request body.");
-                    jsonErr.statusCode = 400;
-                    return reject(jsonErr);
-                }
+            try {
+                resolve(parseRequestBodyText(body, contentType));
+            } catch (err) {
+                reject(err);
             }
-            resolve(Object.fromEntries(new URLSearchParams(body)));
         });
         req.on("error", reject);
     });
@@ -234,25 +293,53 @@ function cookieValue(req, name) {
     }
     return "";
 }
-function setSession(req, res, role, id) {
-    const token = crypto.randomBytes(32).toString("hex");
-    sessions[role].set(token, { id: id, expires: Date.now() + 8 * 60 * 60 * 1000 });
-    const secure = req.socket.encrypted ? "; Secure" : "";
-    res.setHeader("Set-Cookie", "hospital_" + role + "=" + token + "; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800" + secure);
+function isHttpsRequest(req) {
+    if (req.socket && req.socket.encrypted) return true;
+    const proto = String((req.headers && req.headers["x-forwarded-proto"]) || "").split(",")[0].trim().toLowerCase();
+    return proto === "https";
 }
-function clearRoleSessions(role, userId) {
-    if (!sessions[role] || !userId) return;
-    for (const [token, session] of sessions[role].entries()) {
-        if (session && session.id === userId) {
-            sessions[role].delete(token);
-        }
+function signSessionToken(role, id) {
+    const payload = Buffer.from(JSON.stringify({
+        r: role,
+        id: id,
+        exp: Date.now() + SESSION_TTL_MS
+    }), "utf8").toString("base64url");
+    const sig = crypto.createHmac("sha256", SESSION_SECRET).update(payload).digest("base64url");
+    return payload + "." + sig;
+}
+function verifySessionToken(token, expectedRole) {
+    if (!token || typeof token !== "string") return null;
+    const dot = token.indexOf(".");
+    if (dot <= 0) return null;
+    const payload = token.slice(0, dot);
+    const sig = token.slice(dot + 1);
+    const expectedSig = crypto.createHmac("sha256", SESSION_SECRET).update(payload).digest("base64url");
+    const sigBuf = Buffer.from(sig, "utf8");
+    const expectedBuf = Buffer.from(expectedSig, "utf8");
+    if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+        return null;
     }
+    try {
+        const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+        if (!parsed || parsed.r !== expectedRole || !parsed.id || typeof parsed.exp !== "number") return null;
+        if (parsed.exp < Date.now()) return null;
+        return parsed;
+    } catch (e) {
+        return null;
+    }
+}
+function setSession(req, res, role, id) {
+    const token = signSessionToken(role, id);
+    const secure = isHttpsRequest(req) ? "; Secure" : "";
+    res.setHeader("Set-Cookie", "hospital_" + role + "=" + encodeURIComponent(token) + "; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800" + secure);
+}
+function clearRoleSessions() {
+    // Stateless HMAC cookies are validated against current account status on each request.
 }
 function currentUser(req, role, data) {
     const token = cookieValue(req, "hospital_" + role);
-    const session = sessions[role].get(token);
-    if (!session || session.expires < Date.now()) {
-        if (token) sessions[role].delete(token);
+    const session = verifySessionToken(token, role);
+    if (!session) {
         return null;
     }
     if (role === "admin") {
@@ -1736,8 +1823,18 @@ function serveStatic(res, pathname, method) {
     try { decoded = decodeURIComponent(pathname); } catch (error) {
         res.writeHead(400); return res.end("Invalid URL.");
     }
-    const blocked = ["/server.js", "/setup-admin.js", "/data.json", "/data.json.bak"];
-    if (blocked.indexOf(decoded) >= 0 || decoded.indexOf("/.") >= 0) {
+    const blocked = [
+        "/server.js",
+        "/setup-admin.js",
+        "/data.json",
+        "/data.json.bak",
+        "/package.json",
+        "/package-lock.json",
+        "/vercel.json",
+        "/api/index.js",
+        "/.gitignore"
+    ];
+    if (blocked.indexOf(decoded) >= 0 || decoded.indexOf("/.") >= 0 || decoded.endsWith(".bak")) {
         res.writeHead(404); return res.end("Page not found.");
     }
     const file = path.resolve(root, "." + decoded);
@@ -1753,7 +1850,7 @@ function serveStatic(res, pathname, method) {
     if (method === "HEAD") return res.end();
     fs.createReadStream(file).pipe(res);
 }
-const server = http.createServer(async function (req, res) {
+const handleRequest = async function (req, res) {
     const url = new URL(req.url, "http://localhost");
     try {
         if (req.method === "POST" || (req.method === "PUT" && url.pathname === "/api/admin/patients/update")) {
@@ -3093,9 +3190,8 @@ const server = http.createServer(async function (req, res) {
                     : (url.pathname.indexOf("receptionists") >= 0
                         ? "receptionist"
                         : (url.pathname.indexOf("staff") >= 0 ? "staff" : "admin")));
-            const token = cookieValue(req, "hospital_" + role);
-            if (token) sessions[role].delete(token);
-            res.setHeader("Set-Cookie", "hospital_" + role + "=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0");
+            const secure = isHttpsRequest(req) ? "; Secure" : "";
+            res.setHeader("Set-Cookie", "hospital_" + role + "=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0" + secure);
             return redirect(res, role === "patient"
                 ? "/patient/patient-login.html"
                 : (role === "doctor"
@@ -3317,8 +3413,13 @@ const server = http.createServer(async function (req, res) {
         res.writeHead(statusCode, { "Content-Type": "text/plain; charset=utf-8" });
         res.end("The server could not process this request.");
     }
-});
-const port = Number(process.env.PORT) || 3000;
-server.listen(port, function () {
-    console.log("Swarg Hospital is running at http://localhost:" + port);
-});
+};
+const server = http.createServer(handleRequest);
+if (require.main === module) {
+    const port = Number(process.env.PORT) || 3000;
+    server.listen(port, function () {
+        console.log("Swarg Hospital is running at http://localhost:" + port);
+    });
+}
+module.exports = handleRequest;
+module.exports.server = server;
